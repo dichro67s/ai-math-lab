@@ -6,6 +6,7 @@ from common import (ARXIV, CODABENCH, F4_CODE, GITHUB, HF, KATEX, LB_PUBLIC, LEA
 
 # ---------------------------------------------------------------- news (shared)
 NEWS = [
+    ("2026-12", '<strong>Expert review site with a dependency graph.</strong> Our Lean formalisation of a 346-result research project in algebraic dynamics now has a review site for experts with a dependency graph. Each result is one square, grouped by stage and coloured by status (statement in words, Lean statement, proved, confirmed by an expert); 930 links connect them. Clicking a result shows the results it uses and the results that use it, next to its statement in words and in Lean.'),
     ("2026-11", "Lab website relaunched with our benchmark, leaderboard and publications."),
     ("2026-11", f'<strong><a href="{LEAN4ALL}">Lean4All</a></strong> is online: an open platform for formalizing mathematics in Lean&nbsp;4 with AI agents. It works through GitHub, offers blueprints, and sets up missions from an arXiv paper or an uploaded file; Lean checks every proof.'),
     ("2026-10-26", "<strong>New manuscript:</strong> Dongwook Cheon, <a href=\"{P}publications/\">Formalizing Faugère's F<sub>4</sub> Algorithm in Lean&nbsp;4</a>. The formalized F<sub>4</sub> procedure provably terminates and returns a Gröbner basis of the input ideal. <a href=\"https://github.com/dongwook0826/FaugereF4\">Code</a>."),
@@ -15,6 +16,7 @@ NEWS = [
     ("2026-08-29", f'ShadowBench preprint posted on arXiv (<a href="{ARXIV}">2608.29270</a>), with <a href="{GITHUB}">code</a>, the <a href="{HF}">public dataset</a> and a <a href="{LB_PUBLIC}">public leaderboard</a>.'),
     ("2026-04 – 06", f'An early 126-problem version of ShadowBench was <a href="{CODABENCH}">Track 4 of the ICML 2026 AI for Math Workshop &amp; Challenge</a>: end-to-end autoformalization and proving in Lean 4. About 117 teams registered and 27 took part.'),
 ]
+NEWS_RELAUNCH = next(n for n in NEWS if n[0] == "2026-11" and "{" not in n[1] and "Lean4All" not in n[1])
 
 
 
@@ -178,7 +180,7 @@ def home():
         </div>
         <div class="panel">
           <ul class="news-list">
-{news_items(NEWS[1:4])}
+{news_items([n for n in NEWS if n is not NEWS_RELAUNCH][:3])}
           </ul>
         </div>
       </div>

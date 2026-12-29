@@ -11,6 +11,7 @@ from common import (ARXIV, CODABENCH, F4_CODE, GITHUB, HF, KATEX, LB_PUBLIC, LEA
 L = "ko"
 
 NEWS = [
+    ("2026-12", '<strong>의존 그래프가 있는 전문가 검토 사이트.</strong> 대수동역학 연구 결과 346개를 Lean으로 형식화하는 프로젝트에 전문가 검토 사이트와 의존 그래프를 열었습니다. 결과 하나가 사각형 하나로, 단계별로 묶이고 상태(자연어 진술, Lean 진술, 증명 완료, 전문가 확인)에 따라 색이 다릅니다. 결과 사이의 연결은 930개입니다. 결과를 누르면 그 결과가 쓰는 결과와 그 결과를 쓰는 결과가 자연어·Lean 진술과 함께 보입니다.'),
     ("2026-11", "연구실 웹사이트를 새로 열었습니다. 벤치마크, 리더보드, 논문을 소개합니다."),
     ("2026-11", f'<strong><a href="{LEAN4ALL}">Lean4All</a></strong>을 공개했습니다. AI agent로 수학을 Lean&nbsp;4로 형식화하는 오픈 플랫폼으로, GitHub를 통해 운영되고 blueprint를 제공하며, arXiv 논문이나 업로드한 파일로 mission을 만들 수 있습니다. 모든 증명은 Lean이 검사합니다.'),
     ("2026-10-26", f'<strong>새 원고:</strong> Dongwook Cheon, <a href="{{P}}publications/">Formalizing Faugère\'s F<sub>4</sub> Algorithm in Lean&nbsp;4</a>. 형식화된 F<sub>4</sub> 절차가 종료하며 입력 ideal의 Gröbner basis를 반환함을 Lean으로 증명했습니다. <a href="{F4_CODE}">Code</a>.'),
@@ -20,6 +21,7 @@ NEWS = [
     ("2026-08-29", f'ShadowBench 프리프린트를 arXiv(<a href="{ARXIV}">2608.29270</a>)에 공개했습니다. <a href="{GITHUB}">코드</a>, <a href="{HF}">공개 데이터셋</a>, <a href="{LB_PUBLIC}">공개 리더보드</a>도 함께 제공합니다.'),
     ("2026-04 – 06", f'ShadowBench의 초기 126문제 버전이 <a href="{CODABENCH}">ICML 2026 AI for Math Workshop &amp; Challenge의 Track 4</a> 벤치마크로 쓰였습니다(Lean&nbsp;4에서의 end-to-end autoformalization과 증명). 약 117개 팀이 등록했고 27개 팀이 참가했습니다.'),
 ]
+NEWS_RELAUNCH = next(n for n in NEWS if n[0] == "2026-11" and "{" not in n[1] and "Lean4All" not in n[1])
 
 
 # ---------------------------------------------------------------- home
@@ -176,7 +178,7 @@ def home():
         </div>
         <div class="panel">
           <ul class="news-list">
-{news_items(NEWS[1:4])}
+{news_items([n for n in NEWS if n is not NEWS_RELAUNCH][:3])}
           </ul>
         </div>
       </div>
